@@ -158,7 +158,15 @@ If the default file has a header, it replaces the header of the user. To write n
 
 ## Reloading
 
-Load the file in a new object, and replace the old one only if everything went well. If the user made a mistake, the program keeps working with the previous configuration.
+Call `loadWithComments()` again to read the changes made to the file:
+
+```java
+yamlFile.loadWithComments();
+```
+
+All the values are replaced by the ones of the file, and the default values are kept. If the file cannot be loaded, an exception is thrown and the previous values are still there. Before version 1.8.8, the keys that were only in memory were not removed.
+
+If other threads may be reading the configuration at that moment, load the file in a new object and replace the old one only if everything went well:
 
 ```java
 import org.simpleyaml.configuration.file.YamlFile;
@@ -290,11 +298,7 @@ The whole file is written each time you save. YAML works well for configuration 
 
 `YamlFile` is not synchronized. If several threads use the same file, protect it with a lock, or do all the changes from one thread.
 
-Different `YamlFile` objects can be used from different threads, with one exception in version 1.8.8: the formats of `YamlCommentFormat` are shared by all the files, and `PRETTY` and `BLANK_LINE` are not thread-safe. If you write comments from several threads, give each file its own formatter:
-
-```java
-yamlFile.setCommentFormat(new PrettyYamlCommentFormatter()); // or new BlankLineYamlCommentFormatter()
-```
+Different `YamlFile` objects can be used from different threads. Before version 1.8.8 there was an exception: `YamlCommentFormat.PRETTY` and `BLANK_LINE` were not thread-safe. If you can't update, use `new PrettyYamlCommentFormatter()` or `new BlankLineYamlCommentFormatter()` for each file.
 
 If you work with many files, such as one for each user:
 

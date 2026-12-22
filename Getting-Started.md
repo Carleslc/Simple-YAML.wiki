@@ -92,7 +92,7 @@ yamlFile.save("backup/config.yml");   // to another file
 String yaml = yamlFile.saveToString(); // to a String
 ```
 
-To read the file again, use a new `YamlFile`. Calling `load()` twice on the same object updates the values that are in the file, but it does not remove the keys that you only have in memory. See [Reloading](Recipes#reloading).
+To read the file again, call `load()` or `loadWithComments()`. The values that you have not saved are discarded, while the default values and the options are kept. See [Reloading](Recipes#reloading).
 
 ## Working with the file
 

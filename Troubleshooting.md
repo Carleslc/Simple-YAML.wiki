@@ -58,7 +58,7 @@ It's only presentation, the value has no line breaks. You can change the width o
 
 ### There are too many blank lines above the comments
 
-In version 1.8.8, this happens if several threads write comments with `YamlCommentFormat.PRETTY`, even if the files are different. Use `new PrettyYamlCommentFormatter()` for each file. See [Threads and many files](Recipes#threads-and-many-files).
+Before version 1.8.8, this happened if several threads wrote comments with `YamlCommentFormat.PRETTY`, even if the files were different. Update to the [latest version](https://github.com/Carleslc/Simple-YAML/releases/latest). See [Threads and many files](Recipes#threads-and-many-files).
 
 ## The values
 

@@ -120,16 +120,31 @@ Every line of a prefix or a suffix has to be blank or start with `#`, and the pr
 
 If you read one of these comments with `getComment`, the lines of the border are part of the text.
 
-### Create your own formatter instead of changing the default one
+### Change the format in use
 
-`yamlFile.options().commentFormatter()` returns the formatter in use. Unless you have set your own, it is one of the built-in formats, and **those are shared by all the files of your program**. If you change its prefix, you change it everywhere:
+`yamlFile.options().commentFormatter()` returns the formatter of the file. You can also change it directly, before setting the comments. It does not affect other files:
 
 ```java
-// Avoid this: it also affects the other files
 yamlFile.options().commentFormatter().blockFormatter().prefix("## ");
+
+yamlFile.set("port", 8080);
+yamlFile.setComment("port", "Port to listen");
 ```
 
-Create a new formatter, as in the previous example, and set it with `setCommentFormat`. If you have already changed a built-in format, `YamlCommentFormat.reset()` restores them all. Files that were created before keep the changed one until you set their format again.
+```yaml
+## Port to listen
+port: 8080
+```
+
+To use it in all the files that you create later, change the shared format instead:
+
+```java
+YamlCommentFormat.DEFAULT.commentFormatter().blockFormatter().prefix("## ");
+```
+
+`YamlCommentFormat.reset()` restores the original formats.
+
+Before version 1.8.8, `options().commentFormatter()` returned the shared format, so a change in one file affected all of them.
 
 ## Custom formatters
 
@@ -194,7 +209,7 @@ The node gives you information about the key, like `node.getIndentation()` or `n
 
 ## Header format
 
-The header has its own format, in `options().headerFormatter()`. This one is not shared between files.
+The header has its own format, in `options().headerFormatter()`.
 
 ```java
 yamlFile.options().headerFormatter()

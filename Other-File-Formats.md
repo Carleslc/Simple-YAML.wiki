@@ -46,6 +46,7 @@ public class PropertiesConfiguration extends FileConfiguration {
     public void loadFromString(String contents) throws IOException {
         Properties properties = new Properties();
         properties.load(new StringReader(contents));
+        map.clear(); // remove the previous values
         for (String path : properties.stringPropertyNames()) {
             set(path, properties.getProperty(path));
         }
