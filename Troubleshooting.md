@@ -15,6 +15,7 @@ First check that you use the [latest version](https://github.com/Carleslc/Simple
 - [A key with dots becomes several sections](#a-key-with-dots-becomes-several-sections)
 - [A list changes without calling set](#a-list-changes-without-calling-set)
 - [UnsupportedOperationException when adding to a list](#unsupportedoperationexception-when-adding-to-a-list)
+- [A value is read as DOUBLE=text](#a-value-is-read-as-doubletext)
 - [NullPointerException when reading a section](#nullpointerexception-when-reading-a-section)
 
 **Errors when loading**
@@ -77,6 +78,10 @@ Change the path separator before loading the file. See [Keys with dots](Paths-an
 ### UnsupportedOperationException when adding to a list
 
 You are adding an element by index, like `set("list[-1]", value)`, to a list created with `Arrays.asList` or `List.of`. Those lists can't grow. Set it as `new ArrayList<>(Arrays.asList(...))`.
+
+### A value is read as DOUBLE=text
+
+Before version 1.8.9, this happened with the values that have a [quote style](Quote-Styles) if you read them from a section, such as `getSection("a").getString("b")`, or if they were a default value. Update to the [latest version](https://github.com/Carleslc/Simple-YAML/releases/latest).
 
 ### NullPointerException when reading a section
 

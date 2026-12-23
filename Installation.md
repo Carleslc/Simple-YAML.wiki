@@ -14,7 +14,7 @@ Simple-YAML needs Java 8 or newer. It is published on [JitPack](https://jitpack.
     <dependency>
         <groupId>com.github.Carleslc.Simple-YAML</groupId>
         <artifactId>Simple-Yaml</artifactId>
-        <version>1.8.8</version>
+        <version>1.8.9</version>
     </dependency>
 </dependencies>
 ```
@@ -30,7 +30,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.8'
+    implementation 'com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.9'
 }
 ```
 
@@ -43,7 +43,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.8")
+    implementation("com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.9")
 }
 ```
 
@@ -51,7 +51,7 @@ dependencies {
 
 ## Without a build tool
 
-Download `Simple-Yaml-1.8.8.jar` from the [latest release](https://github.com/Carleslc/Simple-YAML/releases/latest) and add it to the classpath of your project. It has everything it needs inside, SnakeYAML included.
+Download `Simple-Yaml-1.8.9.jar` from the [latest release](https://github.com/Carleslc/Simple-YAML/releases/latest) and add it to the classpath of your project. It has everything it needs inside, SnakeYAML included.
 
 ## Modules
 
@@ -109,7 +109,7 @@ Android builds, and other tools that check for repeated classes, may fail with `
 
 ```gradle
 dependencies {
-    implementation('com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.8') {
+    implementation('com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.9') {
         transitive = false
     }
 }

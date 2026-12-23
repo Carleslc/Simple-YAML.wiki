@@ -60,4 +60,4 @@ If the user changes `port` in the file, the next run reads the new value and lea
 - [Runnable examples](https://github.com/Carleslc/Simple-YAML/tree/master/Simple-Yaml/src/test/java/org/simpleyaml/examples) and the [files they generate](https://github.com/Carleslc/Simple-YAML/tree/master/Simple-Yaml/src/test/resources)
 - [Releases](https://github.com/Carleslc/Simple-YAML/releases) and [issues](https://github.com/Carleslc/Simple-YAML/issues)
 
-The examples in this wiki were tested with version 1.8.8. Most of them leave out the imports and the handling of `IOException`.
+The examples in this wiki were tested with version 1.8.9. Most of them leave out the imports and the handling of `IOException`.

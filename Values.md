@@ -29,9 +29,10 @@ int timeout = yamlFile.getInt("timeout", 30);          // not in the file, retur
 | `getList` | `null` |
 | `getStringList`, `getIntegerList`, `getMapList`... | an empty list |
 | `getSection` | `null` |
+| `getObject` | `null` |
 | `get` | `null` |
 
-`get` returns the object as it is, whatever its type.
+`get` returns the object as it is, whatever its type. `getObject` does the same if the object is of the class that you ask for, and it is useful for [your own classes](Object-Serialization). It does not convert the value, so use the other getters for numbers, strings and enums.
 
 A default passed to the getter is only for that call. To write default values to the file, use [`addDefault`](Default-Values).
 
@@ -141,7 +142,7 @@ fallback: turbo
 ```java
 yamlFile.set("created", new Date(0));
 
-Date created = (Date) yamlFile.get("created");
+Date created = yamlFile.getObject("created", Date.class);
 ```
 
 ```yaml

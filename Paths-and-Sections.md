@@ -94,7 +94,7 @@ marc has level 7
 [anna, anna.level, marc, marc.level]
 ```
 
-`getValues` works the same way and returns a map with the values. Nested sections appear in it as `ConfigurationSection` objects. If you prefer plain maps, use `getMapValues`, which doesn't keep the order of the keys.
+`getValues` works the same way and returns a map with the values. Nested sections appear in it as `ConfigurationSection` objects. If you prefer plain maps, use `getMapValues`.
 
 ```java
 yamlFile.getSection("users.anna").getValues(false).forEach((key, value) -> {
@@ -111,8 +111,10 @@ level = 3
 | Method | Returns `true` if |
 |---|---|
 | `isSet("a.b")` | there is a value or a section at the path |
-| `isConfigurationSection("a.b")` | it is a section |
+| `isSection("a.b")` | it is a section |
 | `isString("a.b")`, `isInt("a.b")`, `isList("a.b")`... | it is a value of that type |
+
+`isSection` is a shorter name for `isConfigurationSection`, available since 1.8.9.
 
 Default values also count, unless you disable [`copyDefaults`](Default-Values#defaults-that-are-not-written-to-the-file).
 

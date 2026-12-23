@@ -4,7 +4,7 @@ The API of paths, sections, typed getters and default values does not depend on 
 <dependency>
     <groupId>com.github.Carleslc.Simple-YAML</groupId>
     <artifactId>Simple-Configuration</artifactId>
-    <version>1.8.8</version>
+    <version>1.8.9</version>
 </dependency>
 ```
 

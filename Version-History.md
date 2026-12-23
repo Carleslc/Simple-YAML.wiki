@@ -2,6 +2,7 @@ Main changes of each version, with links to the pages that explain them. The ful
 
 | Version | Date | Highlights |
 |---|---|---|
+| [1.8.9](https://github.com/Carleslc/Simple-YAML/releases/tag/1.8.9) | December 2026 | [`getObject`](Object-Serialization#reading-objects) and [`isSection`](Paths-and-Sections#checking-what-is-there). Fixes reading values with a [quote style](Quote-Styles) from sections, defaults and lists. |
 | [1.8.8](https://github.com/Carleslc/Simple-YAML/releases/tag/1.8.8) | December 2026 | [Enums](Values#enums): `getEnum` and `isEnum`. Enums are saved by name. Each file has its own [comment format](Comment-Formatting#change-the-format-in-use). [`load`](Recipes#reloading) removes the previous values. |
 | [1.8.7](https://github.com/Carleslc/Simple-YAML/releases/tag/1.8.7) | December 2026 | Fixes for comments in long and multiline values, and for indices in lists that come from the defaults. |
 | [1.8.6](https://github.com/Carleslc/Simple-YAML/releases/tag/1.8.6) | December 2026 | `getSection`. Many fixes for comments in lists and for [list indexing](Lists#list-indexing). Files always use `\n` as line break. |

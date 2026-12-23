@@ -113,7 +113,7 @@ YamlFile yamlFile = new YamlFile(new DurationYaml());
 yamlFile.setConfigurationFile("config.yml");
 yamlFile.load();
 
-Duration timeout = (Duration) yamlFile.get("timeout");
+Duration timeout = yamlFile.getObject("timeout", Duration.class);
 System.out.println(timeout.getSeconds());
 
 yamlFile.set("interval", Duration.ofMinutes(5));

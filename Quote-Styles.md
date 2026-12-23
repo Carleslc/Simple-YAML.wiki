@@ -37,6 +37,8 @@ number: '123'
 quotes: '"Hello"'
 ```
 
+The getters return the value without its style. The exceptions are `getValues`, and `getList` if you gave a style to one of its elements by index: they return the `QuoteValue` objects, which have both the value and the style.
+
 You don't need to choose a style to get a valid file. It's a matter of presentation, or of helping your users: if the example is already quoted, they will be less likely to write a special character without quotes.
 
 ## For a type of value

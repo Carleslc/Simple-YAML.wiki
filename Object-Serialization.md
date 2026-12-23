@@ -52,7 +52,7 @@ Now you can use it like any other value:
 ```java
 yamlFile.set("owner", new Player("Anna", 12));
 
-Player owner = (Player) yamlFile.get("owner");
+Player owner = yamlFile.getObject("owner", Player.class);
 ```
 
 ```yaml
@@ -63,6 +63,17 @@ owner:
 ```
 
 The `==` key says which class the object belongs to. It's the name in `@SerializableAs`, or the full name of the class if you don't use that annotation. We recommend using it: if you rename the class or move it to another package, your files will still work.
+
+## Reading objects
+
+`getObject` returns `null` if the path is missing or the value is not of that class. You can also give a default for that call, or set one with [`addDefault`](Default-Values):
+
+```java
+Player owner = yamlFile.getObject("owner", Player.class);
+Player guest = yamlFile.getObject("guest", Player.class, new Player("Guest", 1));
+```
+
+`getObject` is available since 1.8.9. Before that version, use a cast: `(Player) yamlFile.get("owner")`. It throws a `ClassCastException` if the user has written something else.
 
 ## Lists of objects
 
@@ -81,13 +92,15 @@ for (Object player : yamlFile.getList("players")) {
     System.out.println((Player) player);
 }
 
-// You can also read a field directly
+// You can also get one of them, or read a field directly
+System.out.println(yamlFile.getObject("players[0]", Player.class));
 System.out.println(yamlFile.getString("players[-1].name"));
 ```
 
 ```text
 Anna (level 12)
 Marc (level 7)
+Anna (level 12)
 Marc
 ```
 
