@@ -66,14 +66,14 @@ The `==` key says which class the object belongs to. It's the name in `@Serializ
 
 ## Reading objects
 
-`getObject` returns `null` if the path is missing or the value is not of that class. You can also give a default for that call, or set one with [`addDefault`](Default-Values):
+[`getObject`](https://carleslc.me/Simple-YAML/doc/Simple-Configuration/org/simpleyaml/configuration/ConfigurationSection.html#getObject(java.lang.String,java.lang.Class)) returns `null` if the path is missing or the value is not of that class. You can also give a default for that call, or set one with [`addDefault`](Default-Values):
 
 ```java
 Player owner = yamlFile.getObject("owner", Player.class);
 Player guest = yamlFile.getObject("guest", Player.class, new Player("Guest", 1));
 ```
 
-`getObject` is available since 1.8.9. Before that version, use a cast: `(Player) yamlFile.get("owner")`. It throws a `ClassCastException` if the user has written something else.
+[`getObject`](https://carleslc.me/Simple-YAML/doc/Simple-Configuration/org/simpleyaml/configuration/ConfigurationSection.html#getObject(java.lang.String,java.lang.Class)) is available since 1.8.9. Before that version, use a cast: `(Player) yamlFile.get("owner")`, which throws a `ClassCastException` if the user has written something else.
 
 ## Lists of objects
 
